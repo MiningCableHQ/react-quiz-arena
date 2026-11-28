@@ -9,8 +9,8 @@ a wrong prediction with a correct explanation of what really happened still earn
 
 P1: B, because of App is wrapped under Strictmode
 P2: B, because it could not load the questions
-P3:
-P4:
+P3: A, because Clicking the button dispatches an unknown action type 'strat'
+P4: 
 P5:
 P6:
 P7:
