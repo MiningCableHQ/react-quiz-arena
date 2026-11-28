@@ -11,7 +11,7 @@ P1: B, because of App is wrapped under Strictmode
 P2: B, because it could not load the questions
 P3: A, because Clicking the button dispatches an unknown action type 'strat'
 P4: B, because the correct answer index is 1 and B turns green. You earn 10 points.
-P5:
+P5: B, because the Next button receives focus, and no error occurs.
 P6:
 P7:
 P8:
