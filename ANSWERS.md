@@ -7,8 +7,8 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
-P2:
+P1: B, because of App is wrapped under Strictmode
+P2: B, because it could not load the questions
 P3:
 P4:
 P5:
