@@ -40,7 +40,7 @@ function Question({ question, answer, isLast, dispatch }) {
           </button>
         ))}
       </div>
-      +      {answer !== null && (
+        {answer !== null && (
         <button
           ref={nextRef}
           type="button"
