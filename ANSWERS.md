@@ -14,7 +14,7 @@ P4: B, because the correct answer index is 1 and B turns green. You earn 10 poin
 P5: B, because the Next button receives focus, and no error occurs.
 P6: B, because timer unmounts on the finish screen, and React runs its cleanup function to clearInterval.
 P7: B, because StrictMode runs a setup-cleanup setup cycle, but the first interval is cleared, so one interval remains and ticks once per real second.
-P8:
+P8: B, because each call to useLocalStorage creates its own state. A new localStorage write does not automatically update the other component until it re-renders and reads it again.
 P9:
 P10:
 
