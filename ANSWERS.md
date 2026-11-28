@@ -20,7 +20,7 @@ P10: B, because Header is outside the provider, so useContext returns the defaul
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: The page blanked with Too many re-renders. onClick={giveBonus()} called giveBonus during render instead of on click, which repeatedly set XP and triggered renders. I changed it to onClick={giveBonus} and used functional XP updates.
 Bug 2:
 Bug 3:
 Bug 4:
