@@ -7,17 +7,16 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1: B, because of App is wrapped under Strictmode
-P2: B, because it could not load the questions
-P3: A, because Clicking the button dispatches an unknown action type 'strat'
-P4: B, because the correct answer index is 1 and B turns green. You earn 10 points.
-P5: B, because the Next button receives focus, and no error occurs.
-P6: B, because timer unmounts on the finish screen, and React runs its cleanup function to clearInterval.
-P7: B, because StrictMode runs a setup-cleanup setup cycle, but the first interval is cleared, so one interval remains and ticks once per real second.
-P8: B, because each call to useLocalStorage creates its own state. A new localStorage write does not automatically update the other component until it re-renders and reads it again.
-P9: C, because Strict Mode runs each re-render twice, and typing Ana triggers three name-state updates.
-P10:
-
+P1: B, because <StrictMode> in main.jsx makes React run the effect, its cleanup, then the effect again in development, so fetch is called twice. Actually: 2 requests for questions.json. The first run's result is ignored (ignore = true). Must mention: Strict Mode / effect runs twice in development.
+P2: B, because the request does not return valid JSON: Vite sends index.html (or a 404), so res.json() (or the res.ok check) throws and catch runs. Actually: "Could not load the questions." and an error in the Console. Must mention: an error is thrown and caught, setting status to error.
+P3: C, because 'strat' matches no case, so the reducer's default throws. The error happens while React processes the update and nothing catches it, so React removes the whole app. Actually: blank page, Console shows "Unknown action: strat". Must mention: the default case throws.
+P4: A, because "A string of HTML" is option 0 and the answer is 1. In optionClass the correct option turns green (teal), the chosen one red, and the rest fade. No points are added. Actually: 0 / 120, red + green + two faded. Must mention: both the chosen and the correct option are coloured, and no points.
+P5: B, because the click handler runs before React re-renders, so the Next button does not exist yet and nextRef.current is null. Actually: Next appears and the Console shows a TypeError about null. If the useEffect is still in the file, Next IS focused, by the effect. Must mention: the ref is still null inside the handler. See grading note below.
+P6: B, because status becomes 'finished', App stops rendering <Timer>, and React runs the effect's cleanup, which calls clearInterval(id). Actually: the timer stops when the finish screen appears. Must mention: unmounting runs the cleanup.
+P7: B, because Strict Mode starts the effect twice and, with no cleanup, the first interval is never cleared. Two intervals each dispatch 'tick' every second. Actually: 2 seconds disappear per real second. Must mention: two intervals running.
+P8: B, because a custom hook shares logic, not state. Each call has its own useState; localStorage is only read on that component's first render. Actually: the other component does not update right away (it would see the score only if mounted again, e.g. after a refresh). Must mention: separate state per call.
+P9: C, because 3 key presses cause 3 renders of FinishScreen and Leaderboard, and Strict Mode renders each twice: 3 x 2 = 6. Actually: "sorting" is logged 6 times (the repeats may look dimmed or be grouped with a count). Must mention: a render per key press, doubled by Strict Mode. Note: if React DevTools is set to hide the second Strict Mode logs, a student sees 3.
+P10: B, because Header is outside the provider, so useContext returns the default null, and destructuring difficulty from null throws. Actually: blank page, Console says it cannot read/destructure difficulty of null. Must mention: outside the provider the value is null.
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
