@@ -22,6 +22,6 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: The page blanked with Too many re-renders. onClick={giveBonus()} called giveBonus during render instead of on click, which repeatedly set XP and triggered renders. I changed it to onClick={giveBonus} and used functional XP updates.
 Bug 2: Saw: the name box loses focus after every letter. Why: NameField is defined inside PlayerCard, so each render creates a new component type. React unmounts the old input and mounts a new one. Fix: move NameField outside PlayerCard and pass name and setName as props (or put the <input> directly in PlayerCard's JSX).
-Bug 3:
-Bug 4:
+Bug 3: Saw: clicking Bonus +5 XP added only 1 XP. Why: the five loop iterations all used the stale `xp` value captured from the same render, so each update replaced the previous value. Fix: use functional updates with `setXp((currentXp) => currentXp + 1)` inside the loop.
+Bug 4: 
 Bug 5:
