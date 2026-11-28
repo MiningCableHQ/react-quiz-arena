@@ -6,6 +6,8 @@ export const initialState = {
   answer: null,
   points: 0,
   secondsLeft: 0,
+  hidden: [],
+  fiftyUsed: false,
 }
 
 export function quizReducer(state, action) {
@@ -23,6 +25,8 @@ export function quizReducer(state, action) {
         answer: null,
         points: 0,
         secondsLeft: state.questions.length * action.secondsPerQuestion,
+        hidden: [],
+        fiftyUsed: false,
       }
     case 'answer': {
       const question = state.questions[state.index]
@@ -30,18 +34,29 @@ export function quizReducer(state, action) {
       if (action.option === question.answer) points = points + 10
       return { ...state, answer: action.option, points }
     }
-    case 'next':
+    case 'next': {
       if (state.index + 1 === state.questions.length) {
-        return { ...state, status: 'finished' }
+        return { ...state, status: 'finished', hidden: [] }
       }
-      return { ...state, index: state.index + 1, answer: null }
+      return { ...state, index: state.index + 1, answer: null, hidden: [] }
+    }
+    case 'fifty': {
+      if (state.fiftyUsed || state.answer !== null) return state
+      const question = state.questions[state.index]
+      const wrong = [0, 1, 2, 3].filter((i) => i !== question.answer)
+      return {
+        ...state,
+        hidden: wrong.slice(0, 2),
+        fiftyUsed: true,
+      }
+    }
     case 'tick':
       if (state.secondsLeft <= 1) {
         return { ...state, secondsLeft: 0, status: 'finished' }
       }
       return { ...state, secondsLeft: state.secondsLeft - 1 }
     case 'restart':
-      return { ...state, status: 'ready' }
+      return { ...state, status: 'ready', hidden: [], fiftyUsed: false }
     default:
       throw new Error('Unknown action: ' + action.type)
   }
